@@ -80,11 +80,12 @@ fun GameResultInfoComponent(
             Text(
                 modifier = Modifier
                     .background(
-                        brush = Brush.linearGradient(
+                        brush = Brush.horizontalGradient(
                             back
                         ),
                         shape = CircleShape,
-                    ),
+                    )
+                    .padding(vertical = Padding.regular),
                 text = text,
                 textAlign = TextAlign.Center,
                 fontSize = TextSize.veryExtraLarge,

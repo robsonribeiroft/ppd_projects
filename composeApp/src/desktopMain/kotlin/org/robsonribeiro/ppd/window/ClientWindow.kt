@@ -1,6 +1,7 @@
 package org.robsonribeiro.ppd.window
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -8,6 +9,7 @@ import androidx.compose.foundation.window.WindowDraggableArea
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.isCtrlPressed
 import androidx.compose.ui.input.key.key
@@ -16,9 +18,13 @@ import androidx.compose.ui.window.*
 import org.jetbrains.compose.resources.painterResource
 import org.robsonribeiro.ppd.component.WindowBarComponent
 import org.robsonribeiro.ppd.dialog.ConfirmationDialog
+import org.robsonribeiro.ppd.helper.WindowSide
+import org.robsonribeiro.ppd.helper.claimWindowSide
+import org.robsonribeiro.ppd.helper.halfScreenWindowState
 import org.robsonribeiro.ppd.helper.screenDimensions
 import org.robsonribeiro.ppd.helper.toDpSize
 import org.robsonribeiro.ppd.model.ConfirmationDialogInfo
+import org.robsonribeiro.ppd.values.ColorResources.background_gradient
 import org.robsonribeiro.ppd.values.StringResources
 import org.robsonribeiro.ppd.values.empty
 import org.robsonribeiro.ppd.viewmodel.MainViewModel
@@ -32,13 +38,7 @@ fun ClientWindow(
     exitApplication: () -> Unit,
 ) {
     var windowState by remember {
-        mutableStateOf(
-            WindowState(
-                position = WindowPosition(Alignment.TopCenter),
-                placement = WindowPlacement.Floating,
-                size = screenDimensions(verticalWeight = 1f, horizontalWeight = 0.5f).toDpSize()
-            )
-        )
+        mutableStateOf(halfScreenWindowState(claimWindowSide()))
     }
 
     var showConfirmationDialog by remember { mutableStateOf<ConfirmationDialogInfo?>(null) }
@@ -61,19 +61,11 @@ fun ClientWindow(
         onPreviewKeyEvent = { keyEvent ->
             when {
                 keyEvent.isCtrlPressed && keyEvent.key == Key.DirectionLeft -> {
-                    windowState = WindowState(
-                        position = WindowPosition(Alignment.TopStart),
-                        placement = WindowPlacement.Floating,
-                        size = screenDimensions(horizontalWeight = 0.5f).toDpSize()
-                    )
+                    windowState = halfScreenWindowState(WindowSide.LEFT)
                     return@Window true
                 }
                 keyEvent.isCtrlPressed && keyEvent.key == Key.DirectionRight -> {
-                    windowState = WindowState(
-                        position = WindowPosition(Alignment.TopEnd),
-                        placement = WindowPlacement.Floating,
-                        size = screenDimensions(horizontalWeight = 0.5f).toDpSize()
-                    )
+                    windowState = halfScreenWindowState(WindowSide.RIGHT)
                     return@Window true
                 }
                 keyEvent.isCtrlPressed && keyEvent.key == Key.F -> {
@@ -92,13 +84,12 @@ fun ClientWindow(
         Box(
             modifier = Modifier
                 .fillMaxSize()
+                .background(
+                    brush = Brush.linearGradient(
+                        colors = background_gradient
+                    )
+                )
         ) {
-            Image(
-                modifier = Modifier.fillMaxSize(),
-                painter = painterResource(Res.drawable.background_noise),
-                contentDescription = String.empty,
-                contentScale = ContentScale.FillBounds
-            )
             Column(
                 modifier = Modifier.fillMaxSize()
             ) {

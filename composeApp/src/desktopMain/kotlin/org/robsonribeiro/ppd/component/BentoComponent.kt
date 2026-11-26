@@ -12,6 +12,8 @@ import androidx.compose.ui.graphics.Color
 import org.robsonribeiro.ppd.values.ColorResources
 import org.robsonribeiro.ppd.values.Padding
 
+val BentoShape = RoundedCornerShape(Padding.regular)
+
 @Composable
 fun BentoComponent(
     modifier: Modifier,
@@ -20,7 +22,7 @@ fun BentoComponent(
     Card(
         modifier = modifier,
         elevation = Padding.small,
-        shape = RoundedCornerShape(Padding.regular)
+        shape = BentoShape
     ) {
         Box { content() }
     }

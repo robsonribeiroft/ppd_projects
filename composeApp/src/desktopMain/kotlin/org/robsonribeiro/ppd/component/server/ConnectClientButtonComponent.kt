@@ -22,14 +22,15 @@ import org.jetbrains.compose.resources.vectorResource
 import org.robsonribeiro.ppd.model.ClientState
 import org.robsonribeiro.ppd.values.ColorResources
 import org.robsonribeiro.ppd.values.Padding
-import org.robsonribeiro.ppd.values.empty
+import org.robsonribeiro.ppd.values.StringResources.PLAYER_CARD_CLICK_JOIN
+import org.robsonribeiro.ppd.values.StringResources.PLAYER_CARD_DETAIL_CONNECTED
+import org.robsonribeiro.ppd.values.StringResources.PLAYER_CARD_STATUS_DISCONNECTED
+import org.robsonribeiro.ppd.values.StringResources.PLAYER_CARD_TITLE
 import ppd.composeapp.generated.resources.Res
 import ppd.composeapp.generated.resources.ic_add_user
 import ppd.composeapp.generated.resources.ic_server_host
 
 
-private const val BUTTON_TITLE_CONNECT_CLIENT = "Join the server"
-private const val BUTTON_CLICK_SETUP = "Click here to setup"
 
 @OptIn(ExperimentalComposeUiApi::class)
 @Composable
@@ -57,36 +58,12 @@ fun ConnectClientButtonComponent(
         elevation = if (isHoveringOver) Padding.large else Padding.tiny,
         shape = RoundedCornerShape(Padding.regular)
     ) {
-        Row (
-            Modifier.padding(
-                vertical = Padding.regular,
-                horizontal = Padding.regular
-            ),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Padding.regular)
-        ) {
-            Icon(
-                imageVector = vectorResource(Res.drawable.ic_add_user),
-                contentDescription = String.empty,
-                tint = ColorResources.BlackRich,
-            )
-            Column {
-                if (!clientState.isConnected) {
-                    Text(
-                        text = BUTTON_TITLE_CONNECT_CLIENT,
-                        style = MaterialTheme.typography.body1
-                    )
-                    Text(
-                        text = BUTTON_CLICK_SETUP,
-                        style = MaterialTheme.typography.body2
-                    )
-                } else {
-                    Text(
-                        text =  "You join as ${clientState.clientId}",
-                        style = MaterialTheme.typography.body1
-                    )
-                }
-            }
-        }
+        StatusCardContent(
+            icon = vectorResource(Res.drawable.ic_add_user),
+            title = PLAYER_CARD_TITLE,
+            status = if (clientState.isConnected) clientState.clientId.orEmpty() else PLAYER_CARD_STATUS_DISCONNECTED,
+            detail = if (clientState.isConnected) PLAYER_CARD_DETAIL_CONNECTED else PLAYER_CARD_CLICK_JOIN,
+            isActive = clientState.isConnected
+        )
     }
 }

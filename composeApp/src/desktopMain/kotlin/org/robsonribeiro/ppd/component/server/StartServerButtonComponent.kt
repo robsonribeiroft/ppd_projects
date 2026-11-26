@@ -24,9 +24,10 @@ import org.jetbrains.compose.resources.vectorResource
 import org.robsonribeiro.ppd.model.ServerState
 import org.robsonribeiro.ppd.values.ColorResources
 import org.robsonribeiro.ppd.values.Padding
-import org.robsonribeiro.ppd.values.StringResources.SERVER_BUTTON_CLICK_SETUP
-import org.robsonribeiro.ppd.values.StringResources.SERVER_BUTTON_SERVER_DISABLED
-import org.robsonribeiro.ppd.values.StringResources.SERVER_BUTTON_SERVER_RUNNING
+import org.robsonribeiro.ppd.values.StringResources.SERVER_CARD_CLICK_SETUP
+import org.robsonribeiro.ppd.values.StringResources.SERVER_CARD_STATUS_DISABLED
+import org.robsonribeiro.ppd.values.StringResources.SERVER_CARD_STATUS_RUNNING
+import org.robsonribeiro.ppd.values.StringResources.SERVER_CARD_TITLE
 import org.robsonribeiro.ppd.values.empty
 import ppd.composeapp.generated.resources.Res
 import ppd.composeapp.generated.resources.ic_server_host
@@ -66,29 +67,12 @@ fun StartServerButtonComponent(
         elevation = if (isHoveringOver) Padding.large else Padding.tiny,
         shape = RoundedCornerShape(Padding.regular)
     ) {
-        Row (
-            Modifier.padding(
-                vertical = Padding.regular,
-                horizontal = Padding.regular
-            ),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(Padding.regular)
-        ) {
-            Icon(
-                imageVector = vectorResource(Res.drawable.ic_server_host),
-                contentDescription = String.empty,
-                tint = ColorResources.BlackRich,
-            )
-            Column {
-                Text(
-                    text = if (serverState.isRunning) SERVER_BUTTON_SERVER_RUNNING else SERVER_BUTTON_SERVER_DISABLED,
-                    style = MaterialTheme.typography.body1
-                )
-                Text(
-                    text = if (serverState.isRunning) "${serverState.host}:${serverState.port}" else SERVER_BUTTON_CLICK_SETUP,
-                    style = MaterialTheme.typography.body2
-                )
-            }
-        }
+        StatusCardContent(
+            icon = vectorResource(Res.drawable.ic_server_host),
+            title = SERVER_CARD_TITLE,
+            status = if (serverState.isRunning) SERVER_CARD_STATUS_RUNNING else SERVER_CARD_STATUS_DISABLED,
+            detail = if (serverState.isRunning) "${serverState.host}:${serverState.port}" else SERVER_CARD_CLICK_SETUP,
+            isActive = serverState.isRunning
+        )
     }
 }

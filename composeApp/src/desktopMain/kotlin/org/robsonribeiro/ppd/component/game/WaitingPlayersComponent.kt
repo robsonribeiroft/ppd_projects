@@ -2,6 +2,7 @@ package org.robsonribeiro.ppd.component.game
 
 import androidx.compose.animation.core.*
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.*
 import androidx.compose.runtime.*
@@ -13,7 +14,11 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
 import org.jetbrains.compose.resources.vectorResource
+import org.robsonribeiro.ppd.component.BentoShape
 import org.robsonribeiro.ppd.values.ColorResources
+import org.robsonribeiro.ppd.values.ColorResources.BlackRich
+import org.robsonribeiro.ppd.values.ColorResources.BlueRoyalDarker
+import org.robsonribeiro.ppd.values.ColorResources.White
 import org.robsonribeiro.ppd.values.Padding
 import org.robsonribeiro.ppd.values.TextSize
 import org.robsonribeiro.ppd.values.empty
@@ -45,8 +50,15 @@ fun WaitingPlayersComponent(
         modifier = modifier
             .fillMaxSize()
             .background(
-                brush = Brush.linearGradient(ColorResources.background_gradient)
-            ),
+                brush = Brush.verticalGradient(listOf(
+                    BlueRoyalDarker,
+                    BlackRich, BlackRich, BlackRich,
+                    BlueRoyalDarker,
+                )),
+                shape = BentoShape
+            )
+            // Mesmo formato do BentoComponent: com borda retangular os cantos ficavam cortados.
+            .border(Padding.single, White, BentoShape),
         verticalArrangement = Arrangement.spacedBy(Padding.large, Alignment.CenterVertically),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
@@ -60,7 +72,7 @@ fun WaitingPlayersComponent(
                 },
             imageVector = vectorResource(Res.drawable.ic_game_joystick),
             contentDescription = String.empty,
-            tint = ColorResources.White
+            tint = White
         )
 
         Text(
@@ -68,7 +80,7 @@ fun WaitingPlayersComponent(
             text = WAITING_PLAYERS,
             textAlign = TextAlign.Center,
             fontSize = TextSize.largeExtra,
-            color = ColorResources.White
+            color = White
         )
 
     }

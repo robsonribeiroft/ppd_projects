@@ -39,7 +39,8 @@ fun InfoDialog(
     DialogWindow(
         onCloseRequest = onDismissRequest,
         undecorated = true,
-        transparent = true,
+        // transparent = true derruba o app no macOS 26 (Skiko 1.7.x altera a janela fora da main thread).
+        transparent = false,
         state = DialogState(
             size = screenDimensions(
                 verticalWeight = 0.3f,

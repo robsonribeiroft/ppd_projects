@@ -12,6 +12,7 @@ object ColorResources {
     val RedPantone = Color(0xFFE63946)
     val RedPantoneDarker = Color(0xFFCB1928)
     val BaseBackground = Color(0xFFe8eaed)
+    val DefeaterGray = Color(0xFF808080)
     val White = Color(0xFFFFFFFF)
 
     val background_gradient = listOf(
@@ -29,28 +30,30 @@ object ColorResources {
 //        RedPantone.darken(0.6f), RedPantone.darken(0.3f)
 //    )
 
+    // Usados num gradiente horizontal: cor original nas pontas e 20% mais escura no centro, atrás do texto.
     val defeat_gradient = listOf(
-        RedPantone.darken(1.3f),
-        RedPantone,
-        RedPantone.darken(0.3f)
+        DefeaterGray,
+        DefeaterGray.darken(0.8f),
+        DefeaterGray
     )
 
     val win_gradient = listOf(
-        BlueCeltic.darken(1.3f),
-        BlueCeltic,
-        BlueCeltic.darken(0.3f)
+        GreenEmerald,
+        GreenEmerald.darken(0.8f),
+        GreenEmerald
     )
 
 
 }
 
+/** [darkFactor] é a fração do brilho mantida: 1.0 = cor original, 0.8 = 20% mais escura, 0.0 = preto. */
 fun Color.darken(darkFactor: Float): Color {
 
     val clampedFactor = darkFactor.coerceIn(0.0f, 1.0f)
 
-    val newRed = this.red * darkFactor
-    val newGreen = this.green * darkFactor
-    val newBlue = this.blue * darkFactor
+    val newRed = this.red * clampedFactor
+    val newGreen = this.green * clampedFactor
+    val newBlue = this.blue * clampedFactor
 
     return Color(
         red = newRed,

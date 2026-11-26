@@ -60,7 +60,7 @@ fun ClientContentWindow(
                         horizontal = Padding.large,
                         vertical = Padding.large
                     ),
-                horizontalArrangement = Arrangement.spacedBy(Padding.large)
+                horizontalArrangement = Arrangement.spacedBy(Padding.regular)
             ) {
                 BentoComponent(Modifier.weight(1f)){
                     ChatComponent(
@@ -72,11 +72,11 @@ fun ClientContentWindow(
                 }
                 Column (
                     Modifier.weight(2f),
-                    verticalArrangement = Arrangement.spacedBy(Padding.large)
+                    verticalArrangement = Arrangement.spacedBy(Padding.regular)
                 ) {
                     BentoComponent(
                         Modifier
-                            .weight(8f)
+                            .weight(7f)
                     ) {
                         when (applicationState) {
                             ApplicationState.WAITING_PLAYERS -> {
@@ -118,8 +118,8 @@ fun ClientContentWindow(
                         }
                     }
                     Row(
-                        modifier = Modifier.weight(2f),
-                        horizontalArrangement = Arrangement.spacedBy(Padding.large)
+                        modifier = Modifier.weight(3f),
+                        horizontalArrangement = Arrangement.spacedBy(Padding.regular)
                     ) {
                         BentoComponent(
                             Modifier.weight(1f)
